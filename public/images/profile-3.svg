@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="p3bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7FA"/>
+      <stop offset="100%" stop-color="#FCE8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#p3bg)"/>
+  <rect x="28" y="28" width="544" height="744" stroke="#D84B7E" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="300" cy="270" r="105" stroke="#D84B7E" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="M180 680C180 540 232 450 300 450C368 450 420 540 420 680" stroke="#D84B7E" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="300" cy="270" r="46" stroke="#D84B7E" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="300" y="282" text-anchor="middle" fill="#D84B7E" font-family="Georgia, serif" font-size="36" letter-spacing="4">L-03</text>
+  <text x="300" y="725" text-anchor="middle" fill="#6B5B63" font-family="sans-serif" font-size="11" letter-spacing="5">DEMO EDITORIAL</text>
+</svg>
