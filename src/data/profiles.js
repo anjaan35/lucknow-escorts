@@ -12,8 +12,8 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Graceful and articulate companion for fine dining, private evenings, and cultural events across Lucknow.',
-    authorizedPhone: '+910000000001',
-    authorizedWhatsApp: '910000000001',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
   {
     id: 'profile-2',
@@ -28,8 +28,8 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Poised, warm, and well-traveled company suited for upscale lounges, social gatherings, and relaxed conversation.',
-    authorizedPhone: '+910000000002',
-    authorizedWhatsApp: '910000000002',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
   {
     id: 'profile-3',
@@ -44,8 +44,8 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Charming and attentive company for private dinners, hotel stays, and serene weekend getaways.',
-    authorizedPhone: '+910000000003',
-    authorizedWhatsApp: '910000000003',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
   {
     id: 'profile-4',
@@ -60,8 +60,8 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Refined and discreet presence offering thoughtful conversation and effortless elegance for any occasion.',
-    authorizedPhone: '+910000000004',
-    authorizedWhatsApp: '910000000004',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
   {
     id: 'profile-5',
@@ -76,8 +76,8 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Sophisticated independent companion tailored for formal evenings, corporate hospitality, and private company.',
-    authorizedPhone: '+910000000005',
-    authorizedWhatsApp: '910000000005',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
   {
     id: 'profile-6',
@@ -92,7 +92,7 @@ export const DEMO_PROFILES = [
     availabilityVerified: true,
     introduction:
       'Warm, stylish, and discreet company for relaxed evenings, fine dining, and private moments in Lucknow.',
-    authorizedPhone: '+910000000006',
-    authorizedWhatsApp: '910000000006',
+    authorizedPhone: '+918318700446',
+    authorizedWhatsApp: '918318700446',
   },
 ];
