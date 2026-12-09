@@ -44,9 +44,20 @@ const GUIDE_SECTIONS = [
   },
 ];
 
+const COMPANIONSHIP_PREFERENCES = [
+  { name: 'Lip kiss', count: 16 },
+  { name: 'BoDy massage', count: 15 },
+  { name: 'Private Conversation', count: 14 },
+  { name: 'Oyo', count: 12 },
+  { name: 'Blowjob', count: 11 },
+  { name: 'Role play', count: 10 },
+  { name: 'Girlfriend experience', count: 9 },
+  { name: 'Anal', count: 8 },
+];
+
 const BOTTOM_FAQS = [
   {
-    q: 'How do I connect with a listed companion?',
+    q: 'About Call Girls in Lucknow',
     a: 'Browse the profiles above, review the location and introduction details, and use the WhatsApp or Call button displayed on the card to communicate directly.',
   },
   {
@@ -117,6 +128,43 @@ export default function Footer({ onSelectArea }) {
             Profiles are independently managed; always verify details directly
             and never send advance payments without verification.
           </p>
+        </div>
+
+        {/* Most-Requested Companionship Preferences Table */}
+        <div className="mt-6">
+          <div className="border-l-4 border-[#9B1D55] pl-3">
+            <h3 className="text-base font-bold text-[#9B1D55] sm:text-lg">
+              Most-requested Companionship Preferences in Lucknow
+            </h3>
+          </div>
+          <p className="mt-1.5 text-xs text-[#5A4E54] sm:text-sm">
+            Across our 18 listed Lucknow profiles, these are the companionship
+            styles offered most often:
+          </p>
+
+          <div className="mt-3 overflow-hidden rounded-xl border border-[#EFE2E8] bg-white">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="bg-[#FCE7F0] text-[#9B1D55]">
+                  <th className="px-4 py-3 font-bold">Companionship Style</th>
+                  <th className="px-4 py-3 font-bold">Profiles Offering It</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFE2E8] text-[#1A1518]">
+                {COMPANIONSHIP_PREFERENCES.map((item, idx) => (
+                  <tr
+                    key={item.name}
+                    className={idx % 2 === 1 ? 'bg-[#FAF7F9]' : 'bg-white'}
+                  >
+                    <td className="px-4 py-3">{item.name}</td>
+                    <td className="px-4 py-3 font-medium text-[#5A4E54]">
+                      {item.count}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Clean Editorial Guide & Q&A Section */}
