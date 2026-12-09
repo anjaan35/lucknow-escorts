@@ -1,67 +1,61 @@
-import { useState, useEffect } from 'react';
-
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Available Profiles', href: '#profiles' },
-];
+import { useState } from 'react';
+import { MapPin, X } from 'lucide-react';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const [showNotice, setShowNotice] = useState(true);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-[#F4C6D7] shadow-[0_6px_24px_rgba(216,75,126,0.08)]'
-          : 'bg-white/90 backdrop-blur-sm border-b border-[#F8DCE6]'
-      }`}
-    >
-      <nav
-        aria-label="Primary Navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8 sm:py-4 lg:px-10"
-      >
-        {/* Left: Brand Logo */}
-        <a
-          href="#home"
-          className="group flex flex-col leading-none focus:outline-none"
+    <header className="sticky top-0 z-50 w-full shadow-sm">
+      {/* Main Burgundy-Pink Top Bar (No Burger Icon) */}
+      <div className="bg-gradient-to-r from-[#6B103B] via-[#831548] to-[#9B1D55] text-white">
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
         >
-          <span className="font-serif text-lg font-semibold tracking-[0.2em] text-[#1A1518] transition-colors duration-300 group-hover:text-[#D84B7E] sm:text-2xl">
-            LUCKNOW ESCORTS
-          </span>
-          <span className="mt-1 text-[9px] uppercase tracking-[0.3em] text-[#D84B7E] sm:text-[10px]">
-            Your Private Space
-          </span>
-        </a>
-
-        {/* Right: Navigation Links & CTA (No Burger Icon) */}
-        <div className="flex items-center gap-6 lg:gap-8">
-          <ul className="hidden items-center gap-7 md:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="text-sm font-medium tracking-wide text-[#6B5B63] transition-colors duration-200 hover:text-[#D84B7E]"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#profiles"
-            className="inline-flex items-center justify-center rounded-sm bg-[#D84B7E] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-[#C0386A] hover:shadow-[0_6px_20px_rgba(216,75,126,0.28)] sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.16em]"
-          >
-            Explore Profiles
+          <a href="#home" className="flex flex-col leading-tight">
+            <span className="text-base font-bold tracking-[0.14em] uppercase sm:text-lg">
+              LUCKNOW ESCORTS
+            </span>
+            <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#FFD7E8]">
+              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>India • Lucknow</span>
+            </span>
           </a>
+
+          <div className="flex items-center gap-4 sm:gap-6">
+            <a
+              href="#home"
+              className="hidden text-xs font-medium tracking-wide text-white/90 transition-colors hover:text-white sm:inline"
+            >
+              Home
+            </a>
+            <a
+              href="#profiles"
+              className="rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-white/25"
+            >
+              Listings
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      {/* Dismissible Safety Notice Bar */}
+      {showNotice && (
+        <div className="relative bg-[#A81C5A] px-8 py-2 text-center text-[11px] leading-snug text-white sm:text-xs">
+          <p className="mx-auto max-w-4xl font-medium">
+            Important Notice: Your safety is our priority. Please verify
+            details directly before making any payment.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowNotice(false)}
+            aria-label="Dismiss notice"
+            className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-white/80 transition-colors hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
-      </nav>
+      )}
     </header>
   );
 }

@@ -1,97 +1,86 @@
-import { MapPin, Languages, Clock, Phone, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { Heart, Phone, MessageCircle } from 'lucide-react';
 
 export default function ProfileCard({ profile }) {
+  const [liked, setLiked] = useState(false);
   const {
-    displayName,
+    headline,
     image,
     imageAlt,
     age,
-    ageVerified,
+    category,
     location,
-    languages,
-    availabilityStatus,
-    availabilityVerified,
     introduction,
     authorizedPhone,
     authorizedWhatsApp,
   } = profile;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[#F3C8D8] bg-white shadow-[0_6px_24px_rgba(216,75,126,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D84B7E] hover:shadow-[0_14px_34px_rgba(216,75,126,0.14)]">
-      {/* Consistent 3:4 Aspect Ratio Image Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FDF2F6]">
+    <article className="flex overflow-hidden rounded-xl border border-[#EFE2E8] bg-white shadow-[0_3px_14px_rgba(0,0,0,0.06)] transition-shadow duration-200 hover:shadow-[0_6px_22px_rgba(155,29,85,0.12)]">
+      {/* Left: Portrait Image */}
+      <div className="relative w-32 shrink-0 bg-[#FDF2F6] sm:w-44">
         <img
           src={image}
           alt={imageAlt}
           loading="lazy"
-          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full min-h-[168px] w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1518]/80 via-transparent to-transparent" />
 
-        {/* Name & Age Overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-            <h3 className="font-serif text-lg font-semibold leading-tight tracking-wide text-white sm:text-2xl">
-              {displayName}
-            </h3>
-            {ageVerified && age && (
-              <span className="shrink-0 text-[11px] font-medium text-[#FFD6E5] sm:text-sm">
-                Age {age}
-              </span>
-            )}
-          </div>
-        </div>
+        {/* Favorite Heart Button */}
+        <button
+          type="button"
+          onClick={() => setLiked((prev) => !prev)}
+          aria-label={liked ? 'Remove from favorites' : 'Save to favorites'}
+          className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65"
+        >
+          <Heart
+            className={`h-3.5 w-3.5 ${
+              liked ? 'fill-[#FF4D8D] text-[#FF4D8D]' : 'text-white'
+            }`}
+          />
+        </button>
       </div>
 
-      {/* Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
-        <div className="space-y-2.5">
-          {/* Metadata Rows */}
-          <div className="space-y-1.5 border-b border-[#F8E4EC] pb-2.5 text-[11px] text-[#6B5B63] sm:text-xs">
-            <div className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-              <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-[#D84B7E] sm:mt-0 sm:h-3.5 sm:w-3.5" />
-              <span className="line-clamp-1">{location}</span>
-            </div>
+      {/* Right: Listing Details & Action Buttons */}
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-4">
+        <div>
+          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#9B1D55] sm:text-base">
+            {headline}
+          </h3>
 
-            <div className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-              <Languages className="mt-0.5 h-3 w-3 shrink-0 text-[#D84B7E] sm:mt-0 sm:h-3.5 sm:w-3.5" />
-              <span className="line-clamp-1">{languages.join(', ')}</span>
-            </div>
-
-            {availabilityVerified && availabilityStatus && (
-              <div className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-                <Clock className="mt-0.5 h-3 w-3 shrink-0 text-[#D84B7E] sm:mt-0 sm:h-3.5 sm:w-3.5" />
-                <span className="line-clamp-1 font-medium text-[#1A1518]">
-                  {availabilityStatus}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Short Introduction */}
-          <p className="line-clamp-3 text-xs leading-relaxed text-[#6B5B63] sm:text-sm">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5A4E54] sm:text-sm">
             {introduction}
+          </p>
+
+          <p className="mt-2 truncate text-[11px] font-medium text-[#9B1D55] sm:text-xs">
+            <span>{age} Years</span>
+            <span className="mx-1.5 text-[#C9B3BE]">|</span>
+            <span>{category}</span>
+            <span className="mx-1.5 text-[#C9B3BE]">|</span>
+            <span>{location}</span>
           </p>
         </div>
 
-        {/* Call & WhatsApp Buttons on Every Card */}
-        <div className="mt-3.5 flex flex-col gap-2 pt-1 sm:mt-5 sm:flex-row sm:gap-2.5">
-          <a
-            href={`tel:${authorizedPhone}`}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border border-[#D84B7E] bg-white px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D84B7E] transition-all duration-200 hover:bg-[#D84B7E] hover:text-white sm:px-4 sm:py-2.5 sm:text-xs"
-          >
-            <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span>Call</span>
-          </a>
-
+        {/* WhatsApp (Green) + Call (Magenta/Pink) Buttons */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
           <a
             href={`https://wa.me/${authorizedWhatsApp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[#D84B7E] px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:bg-[#C0386A] sm:px-4 sm:py-2.5 sm:text-xs"
+            aria-label={`WhatsApp ${profile.displayName}`}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#1B8A4B] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#15733D]"
           >
-            <MessageCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span>WhatsApp</span>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </a>
+
+          <a
+            href={`tel:${authorizedPhone}`}
+            aria-label={`Call ${profile.displayName}`}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#9B1D55] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7D1443]"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Call</span>
           </a>
         </div>
       </div>
