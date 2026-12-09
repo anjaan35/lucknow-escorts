@@ -22,7 +22,7 @@ export default function App() {
         <Hero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
         <ProfileGrid searchQuery={searchQuery} />
       </main>
-      <Footer />
+      <Footer onSelectArea={setSearchQuery} />
 
       {/* Floating Scroll-to-Top Button */}
       {showTop && (

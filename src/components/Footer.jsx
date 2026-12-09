@@ -1,11 +1,185 @@
-export default function Footer() {
+const LUCKNOW_AREAS = [
+  'Gomti Nagar',
+  'Hazratganj',
+  'Indira Nagar',
+  'Vibhuti Khand',
+  'Sushant Golf City',
+  'Aliganj',
+  'Mahanagar',
+  'Shaheed Path',
+  'Ashiyana',
+  'Alambagh',
+  'Charbagh',
+  'Rajajipuram',
+];
+
+const GUIDE_SECTIONS = [
+  {
+    title: 'Thoughtful Companionship in Lucknow',
+    paragraphs: [
+      'Whether you are visiting Lucknow for business, attending a social gathering, or looking for pleasant company for an evening dinner, our directory helps you discover independently managed adult companionship profiles in one organized place.',
+      'Each listing highlights neighborhood availability, spoken languages, and a concise introduction so you can choose company that matches your pace, interests, and schedule.',
+    ],
+  },
+  {
+    title: 'Why Use a Transparent Companionship Directory?',
+    items: [
+      {
+        heading: 'Privacy & Discretion',
+        text: 'Your browsing stays private without requiring account sign-ups. Direct Call and WhatsApp buttons connect you straight to the contact channel listed on the profile.',
+      },
+      {
+        heading: 'Flexible Scheduling',
+        text: 'Connect for dinner outings, corporate hospitality, cultural events, or calm weekend evenings without long-term commitments.',
+      },
+      {
+        heading: 'Clear Profile Information',
+        text: 'Review age, neighborhood, and language preferences upfront so communication remains straightforward and respectful from the first message.',
+      },
+      {
+        heading: 'Save Time Across Lucknow',
+        text: 'Filter listings by area—from Gomti Nagar and Hazratganj to Indira Nagar and Shaheed Path—to find nearby companions quickly.',
+      },
+    ],
+  },
+];
+
+const BOTTOM_FAQS = [
+  {
+    q: 'How do I connect with a listed companion?',
+    a: 'Browse the profiles above, review the location and introduction details, and use the WhatsApp or Call button displayed on the card to communicate directly.',
+  },
+  {
+    q: 'Can solo travelers in Lucknow use this directory?',
+    a: 'Yes. Business travelers and visitors staying near Gomti Nagar, Hazratganj, Charbagh, or Shaheed Path often use the directory to arrange polite social or dining company.',
+  },
+  {
+    q: 'Are conversations and arrangements kept private?',
+    a: 'Yes. This directory does not collect visitor registrations, and all direct communication happens privately between consenting adults.',
+  },
+  {
+    q: 'What etiquette should visitors follow?',
+    a: 'Always communicate clearly, confirm availability and terms directly before meeting, and treat every individual with courtesy and respect.',
+  },
+];
+
+export default function Footer({ onSelectArea }) {
+  const handleAreaClick = (area) => {
+    if (onSelectArea) {
+      onSelectArea(area);
+    }
+    const el = document.getElementById('profiles');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="border-t border-[#F4C6D7] bg-[#FFF5F8] py-7">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 text-xs text-[#6B5B63] sm:flex-row sm:px-8 lg:px-10">
-        <p>© 2026 Lucknow Escorts. All Rights Reserved.</p>
-        <p className="font-medium uppercase tracking-wider text-[#D84B7E]">
-          Lucknow • Adults 18+ Only
-        </p>
+    <footer className="border-t border-[#F0DCE5] bg-white pt-8 pb-7">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Original Lucknow Directory Overview (SEO & Visitor Info) */}
+        <div className="rounded-xl border border-[#EFE2E8] bg-[#FAF7F9] p-5 sm:p-6">
+          <h2 className="text-base font-bold text-[#9B1D55] sm:text-lg">
+            Independent Adult Companionship Directory in Lucknow
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-[#5A4E54] sm:text-sm">
+            Lucknow Escorts connects visitors across the city with
+            independently managed adult profiles in a clean, discreet, and
+            privacy-focused format. Browse available listings by neighborhood,
+            review profile details and spoken languages, and connect directly
+            through authorized Call or WhatsApp channels with mutual respect
+            and consent.
+          </p>
+
+          {/* Popular Lucknow Areas (Click to Filter) */}
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B1D55]">
+              Popular Areas in Lucknow
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {LUCKNOW_AREAS.map((area) => (
+                <button
+                  key={area}
+                  type="button"
+                  onClick={() => handleAreaClick(area)}
+                  className="rounded-full border border-[#E9D5DF] bg-white px-3 py-1 text-xs font-medium text-[#5A4E54] transition-colors hover:border-[#9B1D55] hover:bg-[#FCE7F0] hover:text-[#9B1D55]"
+                >
+                  {area}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 18+ & Safety Notice */}
+          <p className="mt-4 border-t border-[#EFE2E8] pt-3.5 text-[11px] leading-relaxed text-[#6B5B63]">
+            <span className="font-semibold text-[#9B1D55]">
+              18+ Notice &amp; Safety:
+            </span>{' '}
+            This directory is strictly for consenting adults aged 18 and above.
+            Profiles are independently managed; always verify details directly
+            and never send advance payments without verification.
+          </p>
+        </div>
+
+        {/* Clean Editorial Guide & Q&A Section */}
+        <div className="mt-6 space-y-6 rounded-xl border border-[#EFE2E8] bg-[#FAF7F9] p-5 text-xs leading-relaxed text-[#5A4E54] sm:p-6 sm:text-sm">
+          {GUIDE_SECTIONS.map((section) => (
+            <div key={section.title} className="space-y-3">
+              <h3 className="text-base font-bold text-[#9B1D55] sm:text-lg">
+                {section.title}
+              </h3>
+
+              {section.paragraphs &&
+                section.paragraphs.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
+
+              {section.items && (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {section.items.map((item) => (
+                    <div
+                      key={item.heading}
+                      className="rounded-lg border border-[#EFE2E8] bg-white p-3.5"
+                    >
+                      <h4 className="font-bold text-[#9B1D55]">
+                        {item.heading}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#5A4E54]">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {/* Q&A Block */}
+          <div className="border-t border-[#EFE2E8] pt-5">
+            <h3 className="text-base font-bold text-[#9B1D55] sm:text-lg">
+              Frequently Asked Questions
+            </h3>
+            <div className="mt-3 space-y-3">
+              {BOTTOM_FAQS.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="rounded-lg border border-[#EFE2E8] bg-white p-3.5"
+                >
+                  <h4 className="font-bold text-[#9B1D55]">{faq.q}</h4>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A4E54]">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-[#F4DCE5] pt-5 text-xs text-[#6B5B63] sm:flex-row">
+          <p>© 2026 Lucknow Escorts. All Rights Reserved.</p>
+          <p className="font-medium uppercase tracking-wider text-[#9B1D55]">
+            Lucknow • Adults 18+ Only
+          </p>
+        </div>
       </div>
     </footer>
   );
