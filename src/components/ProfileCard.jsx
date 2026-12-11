@@ -22,6 +22,8 @@ export default function ProfileCard({ profile }) {
         <img
           src={image}
           alt={imageAlt}
+          width="600"
+          height="800"
           loading="lazy"
           className="h-full min-h-[168px] w-full object-cover object-center"
         />

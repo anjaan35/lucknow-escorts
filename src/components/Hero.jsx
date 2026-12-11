@@ -82,6 +82,8 @@ export default function Hero({ searchQuery, onSearchChange }) {
               <img
                 src="/images/1.webp"
                 alt="Live Photo 1 - Lucknow Companion"
+                width="600"
+                height="800"
                 className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
@@ -96,6 +98,8 @@ export default function Hero({ searchQuery, onSearchChange }) {
               <img
                 src="/images/2.webp"
                 alt="Live Photo 2 - Lucknow Companion"
+                width="600"
+                height="800"
                 className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
