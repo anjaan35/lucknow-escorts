@@ -168,18 +168,20 @@ export default function Hero({
                 Searching a Trusted Site in Lucknow
               </h1>
 
-              {/* Two Side-by-Side Live Photos */}
+              {/* Two Side-by-Side Live Videos */}
               <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5">
                 <a
                   href="#profiles"
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-white shadow-sm"
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-black shadow-sm"
                 >
-                  <img
-                    src="/images/1.webp"
-                    alt="Live Photo 1 - Lucknow Companion"
-                    width="600"
-                    height="800"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  <video
+                    src="/videos/live-1.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover object-center"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
                     Live Photo
@@ -188,14 +190,16 @@ export default function Hero({
 
                 <a
                   href="#profiles"
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-white shadow-sm"
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-black shadow-sm"
                 >
-                  <img
-                    src="/images/2.webp"
-                    alt="Live Photo 2 - Lucknow Companion"
-                    width="600"
-                    height="800"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  <video
+                    src="/videos/live-2.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover object-center"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
                     Live Photo

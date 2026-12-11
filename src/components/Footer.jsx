@@ -151,7 +151,7 @@ export default function Footer({ onSelectArea, onNavigate }) {
             </h3>
           </div>
           <p className="mt-1.5 text-xs text-[#5A4E54] sm:text-sm">
-            Across our 18 listed Lucknow profiles, these are the companionship
+            Across our 12 listed Lucknow profiles, these are the companionship
             styles offered most often:
           </p>
 
