@@ -142,7 +142,7 @@ export default function Hero({
 
             <div className="mt-4 grid grid-cols-2 gap-3">
               <a
-                href="tel:+918318700446"
+                href="tel:+917579527834"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#9B1D55] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#7D1443]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
@@ -150,7 +150,7 @@ export default function Hero({
               </a>
 
               <a
-                href="https://wa.me/918318700446"
+                href="https://wa.me/917579527834"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B8A4B] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#15733D]"
@@ -232,7 +232,7 @@ export default function Hero({
 
                 <div className="mt-2.5 grid grid-cols-2 gap-3">
                   <a
-                    href="tel:+918318700446"
+                    href="tel:+917579527834"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#9B1D55] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#7D1443] sm:py-3 sm:text-sm"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
@@ -240,7 +240,7 @@ export default function Hero({
                   </a>
 
                   <a
-                    href="https://wa.me/918318700446"
+                    href="https://wa.me/917579527834"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B8A4B] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#15733D] sm:py-3 sm:text-sm"

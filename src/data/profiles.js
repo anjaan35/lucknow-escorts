@@ -11,8 +11,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Graceful and articulate companion available for fine dining, private evenings, and cultural events across Lucknow.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-2',
@@ -26,8 +26,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi', 'Urdu'],
     introduction:
       'Poised, warm, and well-traveled company suited for upscale lounges, social gatherings, and relaxed conversation.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-3',
@@ -41,8 +41,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Charming and attentive company for private dinners, hotel stays, and serene weekend getaways.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-4',
@@ -56,8 +56,8 @@ export const DEMO_PROFILES = [
     languages: ['Hindi', 'English'],
     introduction:
       'Refined and discreet presence offering thoughtful conversation and effortless elegance for any occasion.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-5',
@@ -71,8 +71,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi', 'Punjabi'],
     introduction:
       'Sophisticated independent companion tailored for formal evenings, corporate hospitality, and private company.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-6',
@@ -86,8 +86,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Warm, stylish, and discreet company for relaxed evenings, fine dining, and private moments in Lucknow.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-7',
@@ -101,8 +101,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Friendly, discreet, and attentive company for dinner outings and peaceful private evenings in Mahanagar.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-8',
@@ -116,8 +116,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Well-spoken and poised companion available by prior appointment for upscale hospitality and relaxed evenings.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-9',
@@ -131,8 +131,8 @@ export const DEMO_PROFILES = [
     languages: ['Hindi', 'English'],
     introduction:
       'Warm and easygoing personality offering discreet, comfortable companionship for private engagements.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-10',
@@ -146,8 +146,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi', 'Urdu'],
     introduction:
       'Thoughtful and stylish company suited for private dinners, hotel visits, and calm evening conversations.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-11',
@@ -161,8 +161,8 @@ export const DEMO_PROFILES = [
     languages: ['English', 'Hindi'],
     introduction:
       'Confident, warm, and respectful companion available for private bookings across central and north Lucknow.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
   {
     id: 'profile-12',
@@ -176,7 +176,7 @@ export const DEMO_PROFILES = [
     languages: ['Hindi', 'English'],
     introduction:
       'Cheerful and discreet companion for relaxed evenings, fine dining, and quiet private time.',
-    authorizedPhone: '+918318700446',
-    authorizedWhatsApp: '918318700446',
+    authorizedPhone: '+917579527834',
+    authorizedWhatsApp: '917579527834',
   },
 ];
