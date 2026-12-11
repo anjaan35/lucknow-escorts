@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { ChevronRight, Search } from 'lucide-react';
+import {
+  ChevronRight,
+  Search,
+  ShieldCheck,
+  Banknote,
+  MapPin,
+  ArrowDown,
+  Phone,
+  MessageCircle,
+} from 'lucide-react';
 
 export default function Hero({ searchQuery, onSearchChange }) {
   const [expanded, setExpanded] = useState(false);
@@ -11,7 +20,7 @@ export default function Hero({ searchQuery, onSearchChange }) {
   };
 
   return (
-    <section id="home" className="bg-white pt-4 pb-3 sm:pt-6 sm:pb-4">
+    <section id="home" className="bg-white pt-4 pb-4 sm:pt-6 sm:pb-6">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav
@@ -58,14 +67,96 @@ export default function Hero({ searchQuery, onSearchChange }) {
           </button>
         </form>
 
+        {/* First-Screen Showcase (from Client Wireframe) */}
+        <div className="mt-5 rounded-2xl border border-[#EFE2E8] bg-[#FAF7F9] p-4 shadow-[0_4px_18px_rgba(155,29,85,0.07)] sm:p-6">
+          <h1 className="text-center text-xl font-bold leading-snug text-[#9B1D55] sm:text-3xl">
+            Searching a Trusted Site in Lucknow
+          </h1>
+
+          {/* Two Side-by-Side Live Photos */}
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5">
+            <a
+              href="#profiles"
+              className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-white shadow-sm"
+            >
+              <img
+                src="/images/1.webp"
+                alt="Live Photo 1 - Lucknow Companion"
+                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
+                Live Photo
+              </span>
+            </a>
+
+            <a
+              href="#profiles"
+              className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-white shadow-sm"
+            >
+              <img
+                src="/images/2.webp"
+                alt="Live Photo 2 - Lucknow Companion"
+                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
+                Live Photo
+              </span>
+            </a>
+          </div>
+
+          {/* 3 Key Highlights */}
+          <div className="mt-4 space-y-2 rounded-xl border border-[#EFE2E8] bg-white p-3.5 text-xs font-semibold text-[#1A1518] sm:grid sm:grid-cols-3 sm:gap-3 sm:space-y-0 sm:p-4 sm:text-sm">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#9B1D55]" />
+              <span>100% Genuine Service</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Banknote className="h-4 w-4 shrink-0 text-[#9B1D55]" />
+              <span>Full Cash on Delivery</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 text-[#9B1D55]" />
+              <span>All Lucknow City</span>
+            </div>
+          </div>
+
+          {/* Contact Here Prompt + Call & WhatsApp Buttons */}
+          <div className="mt-4">
+            <p className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9B1D55] sm:text-sm">
+              <span>Contact here</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </p>
+
+            <div className="mt-2.5 grid grid-cols-2 gap-3">
+              <a
+                href="tel:+918318700446"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#9B1D55] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#7D1443] sm:py-3 sm:text-sm"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call</span>
+              </a>
+
+              <a
+                href="https://wa.me/918318700446"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B8A4B] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#15733D] sm:py-3 sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Directory Heading & Intro */}
         <div className="mt-6">
-          <h1 className="text-2xl font-bold leading-snug text-[#9B1D55] sm:text-3xl">
+          <h2 className="text-xl font-bold leading-snug text-[#9B1D55] sm:text-2xl">
             Call Girls &amp; Escorts in Lucknow, Uttar Pradesh
-          </h1>
+          </h2>
           <div className="mt-1.5 h-0.5 w-20 bg-[#9B1D55]" />
 
-          <p className="mt-3.5 text-sm leading-relaxed text-[#5A4E54]">
+          <p className="mt-3 text-sm leading-relaxed text-[#5A4E54]">
             Explore independently managed adult companionship listings in{' '}
             <span className="font-semibold text-[#9B1D55]">
               Gomti Nagar, Hazratganj, Indira Nagar, Vibhuti Khand
