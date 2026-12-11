@@ -1,15 +1,11 @@
-const LUCKNOW_AREAS = [
-  'Gomti Nagar',
-  'Hazratganj',
-  'Indira Nagar',
-  'Vibhuti Khand',
-  'Sushant Golf City',
+import { AREA_LIST } from '../data/areas';
+
+const LUCKNOW_FILTER_AREAS = [
   'Aliganj',
   'Mahanagar',
   'Shaheed Path',
   'Ashiyana',
   'Alambagh',
-  'Charbagh',
   'Rajajipuram',
 ];
 
@@ -74,13 +70,20 @@ const BOTTOM_FAQS = [
   },
 ];
 
-export default function Footer({ onSelectArea }) {
-  const handleAreaClick = (area) => {
+export default function Footer({ onSelectArea, onNavigate }) {
+  const handleAreaFilter = (area) => {
     if (onSelectArea) {
       onSelectArea(area);
     }
     const el = document.getElementById('profiles');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleAreaPage = (e, slug) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(`/${slug}`);
+    }
   };
 
   return (
@@ -100,17 +103,27 @@ export default function Footer({ onSelectArea }) {
             and consent.
           </p>
 
-          {/* Popular Lucknow Areas (Click to Filter) */}
+          {/* Popular Lucknow Areas (Dedicated SEO Pages + Quick Filters) */}
           <div className="mt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#9B1D55]">
               Popular Areas in Lucknow
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              {LUCKNOW_AREAS.map((area) => (
+              {AREA_LIST.map((area) => (
+                <a
+                  key={area.slug}
+                  href={`/${area.slug}`}
+                  onClick={(e) => handleAreaPage(e, area.slug)}
+                  className="rounded-full border border-[#E9D5DF] bg-white px-3 py-1 text-xs font-semibold text-[#9B1D55] transition-colors hover:border-[#9B1D55] hover:bg-[#FCE7F0]"
+                >
+                  {area.name}
+                </a>
+              ))}
+              {LUCKNOW_FILTER_AREAS.map((area) => (
                 <button
                   key={area}
                   type="button"
-                  onClick={() => handleAreaClick(area)}
+                  onClick={() => handleAreaFilter(area)}
                   className="rounded-full border border-[#E9D5DF] bg-white px-3 py-1 text-xs font-medium text-[#5A4E54] transition-colors hover:border-[#9B1D55] hover:bg-[#FCE7F0] hover:text-[#9B1D55]"
                 >
                   {area}

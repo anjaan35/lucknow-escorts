@@ -5,19 +5,31 @@ import ProfileCard from './ProfileCard';
 
 const PROFILES_PER_PAGE = 6;
 
-export default function ProfileGrid({ searchQuery = '' }) {
+export default function ProfileGrid({ searchQuery = '', activeArea = null }) {
   const [currentPage, setCurrentPage] = useState(1);
 
   const query = searchQuery.trim().toLowerCase();
+  const baseProfiles = activeArea
+    ? [
+        ...DEMO_PROFILES.filter((p) =>
+          p.location.toLowerCase().includes(activeArea.name.toLowerCase())
+        ),
+        ...DEMO_PROFILES.filter(
+          (p) =>
+            !p.location.toLowerCase().includes(activeArea.name.toLowerCase())
+        ).slice(0, 4),
+      ]
+    : DEMO_PROFILES;
+
   const filteredProfiles = query
-    ? DEMO_PROFILES.filter(
+    ? baseProfiles.filter(
         (p) =>
           p.displayName.toLowerCase().includes(query) ||
           p.headline.toLowerCase().includes(query) ||
           p.location.toLowerCase().includes(query) ||
           p.introduction.toLowerCase().includes(query)
       )
-    : DEMO_PROFILES;
+    : baseProfiles;
 
   const totalPages = Math.max(
     1,
@@ -26,7 +38,7 @@ export default function ProfileGrid({ searchQuery = '' }) {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery]);
+  }, [searchQuery, activeArea]);
 
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * PROFILES_PER_PAGE;
@@ -48,7 +60,9 @@ export default function ProfileGrid({ searchQuery = '' }) {
         {/* Section Heading with Left Magenta Accent Bar */}
         <div className="border-l-4 border-[#9B1D55] pl-3">
           <h2 className="text-lg font-bold leading-snug text-[#9B1D55] sm:text-xl">
-            Latest listing of Call Girls &amp; Escorts in Lucknow
+            {activeArea
+              ? `Profiles near ${activeArea.name}, Lucknow`
+              : 'Latest listing of Call Girls & Escorts in Lucknow'}
           </h2>
         </div>
 
