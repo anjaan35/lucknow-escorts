@@ -7,20 +7,23 @@ import ProfileGrid from './components/ProfileGrid';
 import Footer from './components/Footer';
 
 const DEFAULT_TITLE =
-  'Lucknow Escorts – Your Private Space | Adult Companionship Directory';
+  'Call Girls & Escorts in Lucknow, Uttar Pradesh | Lucknow Escorts';
 const DEFAULT_DESC =
-  'Discover a discreet, premium adult companionship directory in Lucknow designed around privacy, transparency, and personal choice. Strictly 18+.';
+  'Explore independent call girls and adult companionship listings in Lucknow, Uttar Pradesh. Browse Gomti Nagar, Hazratganj & Indira Nagar profiles with direct Call and WhatsApp.';
 
-function getSlugFromPath(pathname) {
+function getSlugFromPath(pathname = '/') {
   const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   return AREA_PAGES[clean] ? clean : '';
 }
 
-export default function App() {
+export default function App({ initialPath }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [showTop, setShowTop] = useState(false);
   const [areaSlug, setAreaSlug] = useState(() =>
-    getSlugFromPath(window.location.pathname)
+    getSlugFromPath(
+      initialPath ??
+        (typeof window !== 'undefined' ? window.location.pathname : '/')
+    )
   );
 
   const activeArea = areaSlug ? AREA_PAGES[areaSlug] : null;
