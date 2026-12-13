@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   ChevronRight,
   Search,
@@ -19,12 +19,6 @@ export default function Hero({
   onNavigate,
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [loadVideos, setLoadVideos] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoadVideos(true), 150);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -174,21 +168,20 @@ export default function Hero({
                 Searching a Trusted Site in Lucknow
               </h1>
 
-              {/* Two Side-by-Side Live Videos (Instant Poster + Deferred Stream) */}
+              {/* Two Side-by-Side Live Photos */}
               <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5">
                 <a
                   href="#profiles"
                   className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-[#FAF7F9] shadow-sm"
                 >
-                  <video
-                    src={loadVideos ? '/videos/live-1.mp4' : undefined}
-                    poster="/images/64404764_001_1fd2.jpg.webp"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="none"
-                    className="h-full w-full object-cover object-center"
+                  <img
+                    src="/images/64404764_001_1fd2.jpg.webp"
+                    alt="Live Photo 1 - Lucknow Companion"
+                    width="600"
+                    height="800"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
                     Live Photo
@@ -199,15 +192,14 @@ export default function Hero({
                   href="#profiles"
                   className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-[#FAF7F9] shadow-sm"
                 >
-                  <video
-                    src={loadVideos ? '/videos/live-2.mp4' : undefined}
-                    poster="/images/80788241_038_ce93.jpg.webp"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="none"
-                    className="h-full w-full object-cover object-center"
+                  <img
+                    src="/images/80788241_038_ce93.jpg.webp"
+                    alt="Live Photo 2 - Lucknow Companion"
+                    width="600"
+                    height="800"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
                     Live Photo
