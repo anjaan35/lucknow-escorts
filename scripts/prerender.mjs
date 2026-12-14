@@ -24,7 +24,7 @@ for (const route of routes) {
   );
 
   if (area) {
-    const canonicalUrl = `https://callgirllucknow.in/${area.slug}`;
+    const canonicalUrl = `https://www.callgirllucknow.in/${area.slug}`;
     html = html
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${area.title}</title>`)
       .replace(

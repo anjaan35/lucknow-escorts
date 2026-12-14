@@ -46,8 +46,8 @@ export default function App({ initialPath }) {
     const title = activeArea ? activeArea.title : DEFAULT_TITLE;
     const desc = activeArea ? activeArea.description : DEFAULT_DESC;
     const canonicalUrl = activeArea
-      ? `https://callgirllucknow.in/${activeArea.slug}`
-      : 'https://callgirllucknow.in/';
+      ? `https://www.callgirllucknow.in/${activeArea.slug}`
+      : 'https://www.callgirllucknow.in/';
 
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');

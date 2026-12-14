@@ -140,6 +140,22 @@ export default function Hero({
               ))}
             </div>
 
+            {activeArea.faqs && (
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {activeArea.faqs.map((faq) => (
+                  <div
+                    key={faq.q}
+                    className="rounded-lg border border-[#EFE2E8] bg-white p-3.5 text-xs"
+                  >
+                    <h2 className="font-bold text-[#9B1D55]">{faq.q}</h2>
+                    <p className="mt-1 leading-relaxed text-[#5A4E54]">
+                      {faq.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div className="mt-4 grid grid-cols-2 gap-3">
               <a
                 href="tel:+917579527834"
