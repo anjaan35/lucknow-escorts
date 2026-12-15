@@ -192,7 +192,7 @@ export default function Hero({
                 >
                   <img
                     src="/images/64404764_001_1fd2.jpg.webp"
-                    alt="Live Photo 1 - Lucknow Companion"
+                    alt="Lucknow girl companion in Gomti Nagar"
                     width="600"
                     height="800"
                     loading="eager"
@@ -210,7 +210,7 @@ export default function Hero({
                 >
                   <img
                     src="/images/80788241_038_ce93.jpg.webp"
-                    alt="Live Photo 2 - Lucknow Companion"
+                    alt="Independent escort Lucknow companion in Hazratganj"
                     width="600"
                     height="800"
                     loading="eager"
@@ -276,12 +276,25 @@ export default function Hero({
               <div className="mt-1.5 h-0.5 w-20 bg-[#9B1D55]" />
 
               <p className="mt-3 text-sm leading-relaxed text-[#5A4E54]">
-                Explore independently managed adult companionship listings in{' '}
+                Whether you are searching for a verified{' '}
+                <span className="font-semibold text-[#9B1D55]">
+                  Lucknow girl
+                </span>
+                ,{' '}
+                <span className="font-semibold text-[#9B1D55]">
+                  call girl Lucknow
+                </span>{' '}
+                listing, or independent{' '}
+                <span className="font-semibold text-[#9B1D55]">
+                  escort Lucknow
+                </span>{' '}
+                companion in{' '}
                 <span className="font-semibold text-[#9B1D55]">
                   Gomti Nagar, Hazratganj, Indira Nagar, Vibhuti Khand
                 </span>{' '}
                 and{' '}
-                <span className="font-semibold text-[#9B1D55]">Aliganj</span>.
+                <span className="font-semibold text-[#9B1D55]">Aliganj</span>,
+                explore transparent adult profiles below.
                 {expanded && (
                   <>
                     {' '}
